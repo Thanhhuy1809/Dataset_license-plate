@@ -1,0 +1,11 @@
+# Ultralytics YOLO Dataset Configuration
+# Vietnamese License Plate Dataset
+
+path: . # Dataset root directory
+train: images/train
+val: images/val
+
+# Classes
+names:
+  0: BSD # Bien so dai (Long License Plate)
+  1: BSV # Bien so vuong (Square License Plate)
