@@ -7,5 +7,5 @@ val: images/val
 
 # Classes
 names:
-  0: BSD # Bien so dai (Long License Plate)
-  1: BSV # Bien so vuong (Square License Plate)
+  0: BSD # Long license plate
+  1: BSV # Square license plate

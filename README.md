@@ -1,93 +1,91 @@
-# Vietnamese License Plate Dataset (YOLO Format) 🚗🏍️
+# Vietnamese License Plate Dataset (YOLO Format)
 
-Bộ dữ liệu phục vụ cho bài toán phát hiện và định vị biển số xe máy, ô tô tại Việt Nam được gán nhãn theo định dạng chuẩn **YOLO (YOLOv8, YOLOv9, YOLOv10, YOLO11, YOLO12)**.
-
----
-
-## 📥 Tải dữ liệu (Download Dataset)
-
-Toàn bộ hình ảnh và nhãn annotation đã được lưu trữ trên Google Drive. Bạn có thể tải về tại liên kết bên dưới:
-
-👉 **[Link Google Drive tải Dataset](https://drive.google.com/drive/folders/1FYqUEbGXC49_oouu9gjT3wO-Mz05TSAZ?usp=drive_link)**
+A dataset for vehicle (motorcycles and cars) license plate detection and localization in Vietnam, annotated in standard YOLO format (compatible with YOLOv8, YOLOv9, YOLOv10, YOLO11, YOLO12).
 
 ---
 
-## 📊 Thống kê tập dữ liệu (Dataset Statistics)
+## Dataset Download
 
-- **Tổng số lượng ảnh**: ~4,600 ảnh
-- **Tập huấn luyện (Train)**: 3,454 ảnh kèm 3,433 file nhãn
-- **Tập kiểm định (Validation)**: 1,145 ảnh kèm 1,145 file nhãn
+All images and annotation files are hosted on Google Drive. You can download the dataset directly from the following link:
 
----
-
-## 🏷️ Phân loại nhãn (Classes)
-
-Bộ dữ liệu phân loại thành 2 dạng biển số phổ biến tại Việt Nam:
-- **`0 - BSD`**: Biển số dài (Long License Plate - thường thấy ở ô tô hoặc xe máy đời mới).
-- **`1 - BSV`**: Biển số vuông (Square License Plate - phổ biến ở xe máy và một số dòng xe ô tô).
+- Google Drive Download Link: [https://drive.google.com/drive/folders/1FYqUEbGXC49_oouu9gjT3wO-Mz05TSAZ?usp=drive_link](https://drive.google.com/drive/folders/1FYqUEbGXC49_oouu9gjT3wO-Mz05TSAZ?usp=drive_link)
 
 ---
 
-## 📁 Cấu trúc thư mục (Directory Structure)
+## Dataset Statistics
 
-Sau khi tải dữ liệu từ Google Drive, bạn sắp xếp theo cấu trúc thư mục chuẩn YOLO như sau:
+- Total Images: ~4,600 images
+- Training Set: 3,454 images and 3,433 label files
+- Validation Set: 1,145 images and 1,145 label files
+
+---
+
+## Classes
+
+The dataset contains 2 classes representing common license plate formats in Vietnam:
+- 0 - BSD: Long license plate (commonly used on cars and newer motorcycles).
+- 1 - BSV: Square license plate (commonly used on motorcycles and certain car models).
+
+---
+
+## Directory Structure
+
+After downloading the dataset from Google Drive, organize the files according to the standard YOLO structure:
 
 ```text
 dataset/
-├── data.yaml            # File cấu hình dataset
+├── data.yaml            # Dataset configuration file
 ├── images/
-│   ├── train/          # Thư mục ảnh huấn luyện (3,454 images)
-│   └── val/            # Thư mục ảnh kiểm định (1,145 images)
+│   ├── train/          # Training images (3,454 images)
+│   └── val/            # Validation images (1,145 images)
 └── labels/
-    ├── train/          # File nhãn YOLO tương ứng (.txt)
-    └── val/            # File nhãn YOLO tương ứng (.txt)
+    ├── train/          # Corresponding YOLO label files (.txt)
+    └── val/            # Corresponding YOLO label files (.txt)
 ```
 
-### Định dạng file nhãn (.txt):
-Mỗi dòng đại diện cho một bounding box với cú pháp:
+### Label File Format (.txt):
+Each line represents a bounding box in normalized coordinates:
 ```text
 <class_id> <x_center> <y_center> <width> <height>
 ```
-*(Các tọa độ đã được chuẩn hóa về khoảng `[0, 1]` tương ứng với kích thước ảnh).*
+*(All coordinates are normalized in the range [0, 1] relative to image dimensions).*
 
 ---
 
-## ⚙️ Cấu hình huấn luyện (data.yaml)
-
-Nội dung file `data.yaml`:
+## Training Configuration (data.yaml)
 
 ```yaml
-path: ./dataset # Đường dẫn tới thư mục dataset
+path: ./dataset # Dataset root directory
 train: images/train
 val: images/val
 
 names:
-  0: BSD # Biển số dài
-  1: BSV # Biển số vuông
+  0: BSD # Long license plate
+  1: BSV # Square license plate
 ```
 
 ---
 
-## 🚀 Hướng dẫn huấn luyện với Ultralytics YOLO
+## Training with Ultralytics YOLO
 
-### 1. Cài đặt Ultralytics
+### 1. Install Ultralytics
 ```bash
 pip install ultralytics
 ```
 
-### 2. Huấn luyện qua lệnh CLI
+### 2. Train via CLI
 ```bash
 yolo task=detect mode=train model=yolov8n.pt data=data.yaml epochs=100 imgsz=640 batch=16
 ```
 
-### 3. Huấn luyện bằng Python Script
+### 3. Train via Python Script
 ```python
 from ultralytics import YOLO
 
-# Khởi tạo mô hình tiền huấn luyện
+# Load pre-trained model
 model = YOLO('yolov8n.pt')
 
-# Bắt đầu quá trình huấn luyện
+# Train the model
 results = model.train(
     data='data.yaml',
     epochs=100,
@@ -99,5 +97,5 @@ results = model.train(
 
 ---
 
-## 👤 Tác giả
-- GitHub: [@Thanhhuy1809](https://github.com/Thanhhuy1809)
+## Author
+- GitHub: [Thanhhuy1809](https://github.com/Thanhhuy1809)
